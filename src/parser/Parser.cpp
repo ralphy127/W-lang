@@ -172,7 +172,7 @@ SourceRange Parser::makeRange(const Token& start, const Token& end) {
     return {
         start.getFileId(),
         SourcePosition{start.getLine(), start.getColumn()},
-        SourcePosition{end.getLine(), end.getColumn()}};
+        SourcePosition{end.getLine(), end.getColumn() + end.getLength()}};
 }
 
 SourceRange Parser::makeRange(const AstNode& start, const AstNode& end) {

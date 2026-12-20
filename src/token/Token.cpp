@@ -8,12 +8,14 @@ Token::Token(
     FileId fileId,
     std::uint32_t line,
     std::uint32_t column,
-    Value val)
+    Value val,
+    std::uint32_t length)
     : _value{val}
     , _fileId{fileId}
     , _type{type}
     , _line{line}
-    , _column{column} {}
+    , _column{column}
+    , _length{length} {}
 
 std::string_view toString(Token::Type type) {
     static constexpr std::array<

@@ -394,17 +394,24 @@ void Lexer::tokenizeIdentifier(Token& token) {
 }
 
 std::expected<Token, LexerError> Lexer::getTokenAndAdvance() {
+    const auto startPos = _pos;
     Token token{Token::Type::Unknown, _fileId, _line, _col};
     char ch = getChar();
 
+    auto finalize = [this, startPos](Token& t) -> Token {
+        const auto len = static_cast<std::uint32_t>(_pos - startPos);
+        t.setLength(len > 0u ? len : 1u);
+        return std::move(t);
+    };
+
     if (tryTokenizeSingleChar(token, ch)) {
-        return token;
+        return finalize(token);
     }
     if (tryTokenizeKeyword(token)) {
-        return token;
+        return finalize(token);
     }
     if (tryTokenizeNumber(token, ch)) {
-        return token;
+        return finalize(token);
     }
 
     auto stringResult = tryTokenizeString(token);
@@ -412,12 +419,12 @@ std::expected<Token, LexerError> Lexer::getTokenAndAdvance() {
         return std::unexpected{stringResult.error()};
     }
     if (token.getType() != Token::Type::Unknown) {
-        return token;
+        return finalize(token);
     }
 
     if (isalpha(ch) || ch == '_') {
         tokenizeIdentifier(token);
-        return token;
+        return finalize(token);
     }
 
     auto error = LexerError{_line, _col, 1u, LexerErrorType::UnknownToken};

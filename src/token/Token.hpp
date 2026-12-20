@@ -84,7 +84,8 @@ public:
         FileId fileId,
         std::uint32_t line,
         std::uint32_t column,
-        Value val = std::monostate{});
+        Value val = std::monostate{},
+        std::uint32_t length = 1u);
 
     Type getType() const noexcept { return _type; }
     void setType(Type type) noexcept { _type = type; }
@@ -93,6 +94,8 @@ public:
 
     std::uint32_t getLine() const noexcept { return _line; }
     std::uint32_t getColumn() const noexcept { return _column; }
+    std::uint32_t getLength() const noexcept { return _length; }
+    void setLength(std::uint32_t length) noexcept { _length = length; }
 
     template<VariantAlternative<Value> T>
     T getValue() const { return std::get<T>(_value); }
@@ -110,6 +113,7 @@ private:
     Type _type;
     std::uint32_t _line;
     std::uint32_t _column;
+    std::uint32_t _length{1u};
 };
 
 std::string_view toString(Token::Type);
