@@ -52,6 +52,8 @@ static bool isSafeToContinue(Token::Type tokenType) {
         case Token::Type::Loop:
         case Token::Type::Repeat:
         case Token::Type::Import:
+        case Token::Type::Struct:
+        case Token::Type::Instance:
         case Token::Type::Ident:
         case Token::Type::Int:
         case Token::Type::Float:
@@ -75,29 +77,26 @@ void Parser::synchronize() {
     }
 
     advance();
-    std::uint32_t blockDepth{0u};
 
     while (not parsedAll()) {
         const auto tokenType = getToken().getType();
 
-        if (tokenType == Token::Type::LBrace) {
-            ++blockDepth;
-            advance();
-            continue;
-        }
-        if (tokenType == Token::Type::RBrace) {
-            if (blockDepth > 0u) {
-                --blockDepth;
-            }
-            advance();
-            continue;
-        }
-        if (blockDepth == 0u and isSafeToContinue(tokenType)) {
+        if (_blockDepth == 0u and isSafeToContinue(tokenType)) {
             return;
         }
 
         advance();
     }
+}
+
+void Parser::advance() {
+    if (match(Token::Type::LBrace)) {
+        ++_blockDepth;
+    }
+    else if (match(Token::Type::RBrace) and _blockDepth > 0u) {
+        --_blockDepth;
+    }
+    ++_current;
 }
 
 const Token& Parser::getPreviousToken() const {
@@ -131,9 +130,11 @@ bool Parser::matchAndAdvanceIfNeeded(Token::Type type) {
 
 bool Parser::matchAndAdvanceIfNeeded(const std::vector<Token::Type>& types) {
     const auto startPos = _current;
+    const auto startBlockDepth = _blockDepth;
     for (const auto type : types) {
         if (not parsedAll() and not match(type)) {
             _current = startPos;
+            _blockDepth = startBlockDepth;
             return false;
         }
         advance();

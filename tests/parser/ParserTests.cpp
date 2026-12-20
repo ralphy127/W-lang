@@ -1128,19 +1128,23 @@ TEST_F(ParserTests, Failure_StructTrailingCommaInPacking) {
 
 TEST_F(ParserTests, Failure_StructMissingPackingKeyword) {
     const auto result = parse("crew Test { id, name... }");
-    expectHasErrorContaining(
-        result,
-        "Bruh, missing 'packing', 'hustle' or '}' right after inside crew assembly");
+    expectErrorMessagesEq(result, {
+        "Bruh, missing 'packing', 'hustle' or '}' right after inside crew assembly",
+    });
 }
 
 TEST_F(ParserTests, Failure_MethodMissingName) {
     const auto result = parse("crew Test { hustle (x) { yeet x... } }");
-    expectHasErrorContaining(result, "Bruh, missing name right after hustle");
+    expectErrorMessagesEq(result, {
+        "Bruh, missing name right after hustle",
+    });
 }
 
 TEST_F(ParserTests, Failure_MethodMissingLParen) {
     const auto result = parse("crew Test { hustle foo x) { yeet x... } }");
-    expectHasErrorContaining(result, "Bruh, missing ( right after hustle name");
+    expectErrorMessagesEq(result, {
+        "Bruh, missing ( right after hustle name",
+    });
 }
 
 TEST_F(ParserTests, Failure_InstanceMissingCrewName) {
@@ -1358,6 +1362,18 @@ TEST_F(ParserTests, Failure_MultipleErrors_MixedIfAndVar) {
 
     expectErrorMessagesEq(result, {
         "Bruh, missing ( right after perhaps",
+        "Bruh, missing ... right after stashed item",
+    });
+}
+
+TEST_F(ParserTests, Failure_MultipleErrors_StructMissingPackingAndVar) {
+    const auto result = parse(
+        "crew Test { id, name... }\n"
+        "stash x 1..."
+    );
+
+    expectErrorMessagesEq(result, {
+        "Bruh, missing 'packing', 'hustle' or '}' right after inside crew assembly",
         "Bruh, missing ... right after stashed item",
     });
 }

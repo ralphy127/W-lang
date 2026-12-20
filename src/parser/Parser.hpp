@@ -30,7 +30,7 @@ private:
     
     void synchronize();
 
-    void advance() { _current++; }
+    void advance();
     const Token& getPreviousToken() const;
     const Token& getToken() const;
     const Token& getTokenAndAdvance();
@@ -77,4 +77,5 @@ private:
 
     const std::vector<Token> _tokens;
     size_t _current{0ull};
+    std::uint32_t _blockDepth{0u};
 };
