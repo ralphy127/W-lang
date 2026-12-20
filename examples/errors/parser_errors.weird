@@ -1,0 +1,8 @@
+gig macho() {
+    stash a about 10
+    stash b about 20...
+}
+
+gig helper(x) {
+    yeet x with ...
+}
