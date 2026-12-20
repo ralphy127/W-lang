@@ -1,5 +1,7 @@
 #include "Token.hpp"
+#include <array>
 #include <stdexcept>
+#include <string_view>
 
 Token::Token(
     Type type,
@@ -13,105 +15,114 @@ Token::Token(
     , _line{line}
     , _column{column} {}
 
-std::string toString(Token::Type type) {
-    switch (type) {
-        case Token::Type::Eof: return "Eof";
-        case Token::Type::Func: return "Func";
-        case Token::Type::Var: return "Var";
-        case Token::Type::Return: return "Return";
-        case Token::Type::If: return "If";
-        case Token::Type::Elif: return "Elif";
-        case Token::Type::Else: return "Else";
-        case Token::Type::Break: return "Break";
-        case Token::Type::Loop: return "While";
-        case Token::Type::Repeat: return "Repeat";
-        case Token::Type::Greater: return "Greater";
-        case Token::Type::Less: return "Less";
-        case Token::Type::Equal: return "Equal";
-        case Token::Type::NotEqual: return "NotEqual";
-        case Token::Type::And: return "And";
-        case Token::Type::Or: return "Or";
-        case Token::Type::Ident: return "Ident";
-        case Token::Type::Null: return "Null";
-        case Token::Type::True: return "True";
-        case Token::Type::False: return "False";
-        case Token::Type::Int: return "Int";
-        case Token::Type::Float: return "Float";
-        case Token::Type::String: return "String";
-        case Token::Type::LParen: return "LParen";
-        case Token::Type::RParen: return "RParen";
-        case Token::Type::LBrace: return "LBrace";
-        case Token::Type::RBrace: return "RBrace";
-        case Token::Type::LBracket: return "LBracket";
-        case Token::Type::RBracket: return "RBracket";
-        case Token::Type::Semi: return "Semi";
-        case Token::Type::BrSemi: return "BrSemi";
-        case Token::Type::Colon: return "Colon";
-        case Token::Type::Comma: return "Comma";
-        case Token::Type::Dot: return "Dot";
-        case Token::Type::Assign: return "Assign";
-        case Token::Type::Reassign: return "Reassign";
-        case Token::Type::Struct: return "Struct";
-        case Token::Type::Field: return "Field";
-        case Token::Type::Method: return "Method";
-        case Token::Type::Instance: return "Instance";
-        case Token::Type::Incr: return "Incr";
-        case Token::Type::Plus: return "Plus";
-        case Token::Type::Minus: return "Minus";
-        case Token::Type::Multiply: return "Multiply";
-        case Token::Type::Divide: return "Divide";
-        case Token::Type::Import: return "Import";
-        default: throw std::logic_error{"Not implemented token type in toString"};
-    }
+std::string_view toString(Token::Type type) {
+    static constexpr std::array<
+        std::string_view,
+        static_cast<size_t>(Token::Type::TypesCount)>
+        strings {
+            "Unknown",
+            "Eof",
+            "Func",
+            "Var",
+            "Return",
+            "If",
+            "Elif",
+            "Else",
+            "Break",
+            "While",
+            "Repeat",
+            "Import",
+            "Greater",
+            "Less",
+            "Equal",
+            "NotEqual",
+            "And",
+            "Or",
+            "Ident",
+            "Null",
+            "True",
+            "False",
+            "Int",
+            "Float",
+            "String",
+            "LParen",
+            "RParen",
+            "LBrace",
+            "RBrace",
+            "LBracket",
+            "RBracket",
+            "Semi",
+            "BrSemi",
+            "Colon",
+            "Comma",
+            "Dot",
+            "Assign",
+            "Reassign",
+            "Struct",
+            "Field",
+            "Method",
+            "Instance",
+            "Incr",
+            "Plus",
+            "Minus",
+            "Multiply",
+            "Divide"
+    };
+    return strings[static_cast<size_t>(type)];
 }
 
-std::string toSourceString(Token::Type type) {
-    switch (type) {
-        case Token::Type::Func: return "gig";
-        case Token::Type::Var: return "stash";
-        case Token::Type::Return: return "yeet";
-        case Token::Type::If: return "perhaps";
-        case Token::Type::Elif: return "or_whatever";
-        case Token::Type::Else: return "screw_it";
-        case Token::Type::Break: return "rage_quit";
-        case Token::Type::Loop: return "do_until_bored";
-        case Token::Type::Repeat: return "spin_around";
-        case Token::Type::Greater: return "bigger_ish";
-        case Token::Type::Less: return "tiny_ish";
-        case Token::Type::Equal: return "looks_like";
-        case Token::Type::NotEqual: return "kinda_sus";
-        case Token::Type::And: return "also";
-        case Token::Type::Or: return "either";
-        case Token::Type::Null: return "ghosted";
-        case Token::Type::True: return "totally";
-        case Token::Type::False: return "nah";
-        case Token::Type::Int: return "solid";
-        case Token::Type::Float: return "change";
-        case Token::Type::String: return "yap";
-        case Token::Type::LParen: return "(";
-        case Token::Type::RParen: return ")";
-        case Token::Type::LBrace: return "{";
-        case Token::Type::RBrace: return "}";
-        case Token::Type::LBracket: return "[";
-        case Token::Type::RBracket: return "]";
-        case Token::Type::Semi: return "...";
-        case Token::Type::BrSemi: return "!!!";
-        case Token::Type::Colon: return ":";
-        case Token::Type::Comma: return ",";
-        case Token::Type::Dot: return ".";
-        case Token::Type::Assign: return "about";
-        case Token::Type::Reassign: return "might_be";
-        case Token::Type::Struct: return "crew";
-        case Token::Type::Field: return "packing";
-        case Token::Type::Method: return "hustle";
-        case Token::Type::Instance: return "recruit";
-        case Token::Type::Incr: return "pump_it;";
-        case Token::Type::Plus: return "with";
-        case Token::Type::Minus: return "without";
-        case Token::Type::Multiply: return "times";
-        case Token::Type::Divide: return "over";
-        case Token::Type::Import: return "summon";
-        default: throw std::logic_error{"Not implemented token type in toSourceString: "
-            + std::to_string(std::to_underlying(type))};
-    }
+std::string_view toSourceString(Token::Type type) {
+    static constexpr std::array<
+        std::string_view,
+        static_cast<size_t>(Token::Type::TypesCount)>
+        sourceString {
+            "<unknown>",
+            "<eof>",
+            "gig",
+            "stash",
+            "yeet",
+            "perhaps",
+            "or_whatever",
+            "screw_it",
+            "rage_quit",
+            "do_until_bored",
+            "spin_around",
+            "summon",
+            "bigger_ish",
+            "tiny_ish",
+            "looks_like",
+            "kinda_sus",
+            "also",
+            "either",
+            "<identifier>",
+            "ghosted",
+            "totally",
+            "nah",
+            "solid",
+            "change",
+            "yap",
+            "(",
+            ")",
+            "{",
+            "}",
+            "[",
+            "]",
+            "...",
+            "!!!",
+            ":",
+            ",",
+            ".",
+            "about",
+            "might_be",
+            "crew",
+            "packing",
+            "hustle",
+            "recruit",
+            "pump_it",
+            "with",
+            "without",
+            "times",
+            "over",
+    };
+    return sourceString[static_cast<size_t>(type)];
 }

@@ -34,7 +34,7 @@ private:
     const Token& getPreviousToken() const;
     const Token& getToken() const;
     const Token& getTokenAndAdvance();
-    std::string getTokenStr() const { return toString(getToken().getType()); }
+    std::string_view getTokenStr() const { return toString(getToken().getType()); }
     
     bool match(Token::Type type) const { return not parsedAll() and getToken().getType() == type; }
     bool matchAndAdvanceIfNeeded(Token::Type);

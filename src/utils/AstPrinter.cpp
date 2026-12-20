@@ -27,7 +27,7 @@ std::string tokenToString(const Token& token) {
     const auto typeStr = toString(token.getType());
     const auto valueStr = tokenValueToString(token);
     if (valueStr.empty()) {
-        return typeStr;
+        return std::string{typeStr};
     }
 
     return std::format("{} ({})", typeStr, valueStr);

@@ -73,7 +73,8 @@ public:
         Plus,
         Minus,
         Multiply,
-        Divide
+        Divide,
+        TypesCount
     };
 
     Token() = default;
@@ -111,5 +112,5 @@ private:
     std::uint32_t _column;
 };
 
-std::string toString(Token::Type);
-std::string toSourceString(Token::Type);
+std::string_view toString(Token::Type);
+std::string_view toSourceString(Token::Type);
