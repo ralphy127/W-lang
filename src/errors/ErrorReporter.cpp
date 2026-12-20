@@ -134,7 +134,7 @@ void ErrorReporter::printLexerErrors(const LexerCrash& crash) {
     for (const auto& error : crash.errors) {
         std::string msg;
         switch(error.type) {
-            case LexerErrorType::UnterminatedString: msg = "Yap has no end quote!"; break;
+            case LexerErrorType::UnterminatedString: msg = "Never ending yapping"; break;
             case LexerErrorType::UnterminatedBlockComment: msg = "Ranting never ends!"; break;
             case LexerErrorType::UnknownToken: msg = "What the heck is this character?"; break;
             case LexerErrorType::EmptySource: msg = "You sure this does anything?"; break;

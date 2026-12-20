@@ -45,7 +45,7 @@ Lexer errors occur when the source code contains invalid characters or sequences
 **Example 1: Unterminated String**
 
 ```
-../tests/test_files/lexer_errors.weird:5:20 - Yap has no end quote!
+../tests/test_files/lexer_errors.weird:5:20 - Never ending yapping
      4 |        stash ok about 123...
      5 |        gossip.spill_tea("this string is never closed...
        |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
