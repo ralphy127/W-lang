@@ -21,6 +21,18 @@ namespace {
         LOG_DEBUG << std::format("Converted String: {} to {}", str, newStr);
         return newStr;
     }
+
+    size_t toIndex(const RuntimeValue& arg) {
+        const auto& i = as<Int>(arg);
+
+        if (i <= 0) {
+            throw NativeError{
+                RuntimeError::Type::OutOfBounds,
+                "Ain't no yap before 1"};
+        }
+
+        return static_cast<size_t>(i - 1);
+    }
 }
 
 RuntimeValue callStringMethod(const String& str, StringMethod method) {
@@ -104,13 +116,21 @@ RuntimeValue callStringMethod(const String& str, StringMethod method) {
                     LOG_DEBUG << "StringMethod::Substring called on: " << str;
                     expectArgsSizeRange(args, 1ull, 2ull);
 
-                    const auto pos =
-                        static_cast<size_t>(as<Int>(args[0ull]));
+                    const auto index = toIndex(args[0ull]);
+                    const auto strlen = str.length();
+                    if (index >= strlen) {
+                        throw NativeError{
+                            RuntimeError::Type::OutOfBounds, 
+                            std::format(
+                                "Only {} letters in this yap, you asked for {}",
+                                strlen, index + 1ull)
+                        };
+                    }
                     const auto count =
                         args.size() == 2ull
                         ? static_cast<size_t>(as<Int>(args[1ull]))
                         : std::string::npos;
-                    const auto newStr = String{str.substr(pos, count)};
+                    auto newStr = String{str.substr(index, count)};
                     
                     LOG_DEBUG << std::format("Converted String: {} to {}", str, newStr);
                     return newStr;

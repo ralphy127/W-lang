@@ -110,7 +110,7 @@ TEST_F(InterpreterTests, StringSubstringConvertCorrectlyWhenIndexInBounds) {
 
         gig macho() {
             stash string about "0123456789abcdefghij"...
-            gossip.spill_tea(string.chop(10))...
+            gossip.spill_tea(string.chop(11))...
         }
     )";
 
@@ -123,7 +123,7 @@ TEST_F(InterpreterTests, StringSubstringWithTwoArgsConvertsCorrectlyWhenInBounds
 
         gig macho() {
             stash string about "0123456789abcdefghij"...
-            gossip.spill_tea(string.chop(10, 3))...
+            gossip.spill_tea(string.chop(11, 3))...
         }
     )";
 
@@ -136,7 +136,7 @@ TEST_F(InterpreterTests, StringSubstringWithTwoArgsConvertsTrimsAllLeftWhenCount
 
         gig macho() {
             stash string about "0123456789abcdefghij"...
-            gossip.spill_tea(string.chop(10, 100))...
+            gossip.spill_tea(string.chop(11, 100))...
         }
     )";
 
@@ -348,8 +348,8 @@ TEST_F(InterpreterTests, Failure_StringSubstringFailsWhenIndexIsOutOfBounds) {
     )";
     expectRuntimeErrorMsgContains(
         source,
-        RuntimeError::Type::Undefined,
-        "basic_string");
+        RuntimeError::Type::OutOfBounds,
+        "Only 3 letters in this yap, you asked for 10");
 }
 
 TEST_F(InterpreterTests, Failure_StringConcatFailsWhenCalledWithTooFewArgs) {
