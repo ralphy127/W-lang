@@ -39,7 +39,7 @@ private:
     std::expected<void, LexerError> tryTokenizeString(Token& token);
     void tokenizeIdentifier(Token& token);
     std::expected<Token, LexerError> getTokenAndAdvance();
-    bool tokenizedAll() const { return _pos >= _source.size() and not match('\0'); }
+    bool tokenizedAll() const { return _pos >= _source.size(); }
     char getChar() const;
     void advance(char ch);
     char getCharAndAdvance();

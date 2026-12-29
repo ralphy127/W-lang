@@ -433,7 +433,7 @@ std::expected<Token, LexerError> Lexer::getTokenAndAdvance() {
 }
 
 char Lexer::getChar() const {
-    return _source[_pos];
+    return _pos < _source.size() ? _source[_pos] : '\0';
 }
 
 void Lexer::advance(char ch) {
@@ -535,7 +535,7 @@ std::expected<void, std::vector<LexerError>> Lexer::skipWhitespacesAndComments()
 }
 
 bool Lexer::match(char expected) const {
-    return _source[_pos] == expected;
+    return _pos < _source.size() and _source[_pos] == expected;
 }
 
 bool Lexer::matchLookahead(char expected) {
